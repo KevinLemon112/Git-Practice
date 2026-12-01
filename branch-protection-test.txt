@@ -1,3 +1,4 @@
 Testing GitHub branch protection.
 Another line
 3rd line
+4th line
