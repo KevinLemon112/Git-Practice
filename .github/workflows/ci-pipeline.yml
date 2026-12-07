@@ -1,0 +1,23 @@
+name: CI Pipeline
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run tests
+        run: echo "Running application tests..."
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Security check
+        run: echo "Checking application security..."
+
+  build:
+    needs: [test, security]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build application
+        run: echo "Building application..."
