@@ -1,0 +1,17 @@
+name: Environment Info
+
+on: push
+
+jobs:
+  environment:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display branch information
+        run: 'echo "Branch reference: $GITHUB_REF"'
+
+      - name: Display commit information
+        run: 'echo "Commit SHA: $GITHUB_SHA"'
+
+      - name: Display repository information
+        run: 'echo "Repository: $GITHUB_REPOSITORY"'
