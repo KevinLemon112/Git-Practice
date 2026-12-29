@@ -1,0 +1,30 @@
+name: Artifact Transfer Demo
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create report
+        run: echo "Build completed successfully!" > report.txt
+
+      - name: Upload report
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-report
+          path: report.txt
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download report
+        uses: actions/download-artifact@v8
+        with:
+          name: build-report
+
+      - name: Read report
+        run: cat report.txt
