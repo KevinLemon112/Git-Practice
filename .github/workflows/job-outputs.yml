@@ -1,0 +1,26 @@
+name: Job Outputs Demo
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    outputs:
+      app_version: ${{ steps.version.outputs.app_version }}
+
+    steps:
+      - name: Set application version
+        id: version
+        run: echo "app_version=1.0.0" >> "$GITHUB_OUTPUT"
+
+      - name: Confirm version
+        run: echo "Application version created!"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display application version
+        run: echo "Deploying version ${{ needs.build.outputs.app_version }}"
